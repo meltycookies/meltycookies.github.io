@@ -90,7 +90,7 @@ textarea{min-height:70px}
   <button class="btn main" id="send" disabled>Valider ma commande</button>
 </div>
 <div class="msg" id="msg"></div>
-<div id="ver" style="text-align:center;font-size:11px;opacity:.5;margin-top:14px">Version page 12:30</div>
+<div id="ver" style="text-align:center;font-size:11px;opacity:.5;margin-top:14px">Version page 12:45</div>
   <div id="done">
   <div>Commande enregistrée ✅</div>
   <div style="font-size:15px;opacity:.85;margin:6px 0 12px">Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</div>
@@ -191,7 +191,7 @@ $("send").addEventListener("click",function(){
       $("pay2").href=payUrl;
       $("done").style.display="block";
       $("msg").textContent="";
-      try{window.open(url,"_blank");}catch(e){}
+      if(!(d&&d.rib)){try{window.open(url,"_blank");}catch(e){}}
       $("done").scrollIntoView({behavior:"smooth",block:"center"});
       refresh();
     },function(){
