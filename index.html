@@ -70,8 +70,8 @@ textarea{min-height:70px}
 </div>
 <div class="pr" style="font-size:14px;margin-top:8px;opacity:.85">Livraison : <b>30 DH</b>, <b>offerte dès 300 DH</b> de commande sur Casablanca.</div>
 <label for="ville">Ville de livraison</label>
-<select id="ville" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--brown);font:inherit;font-size:16px"><option value="Casablanca">Casablanca</option></select>
-<label for="adr">Adresse / ville (si livraison)</label>
+<input id="ville" type="text" placeholder="Ex : Casablanca" autocomplete="address-level2">
+<label for="adr">Adresse (si livraison)</label>
 <input id="adr" type="text" autocomplete="street-address">
 <label for="date">Date souhaitée (24h à l'avance)</label>
 <input id="date" type="date">
@@ -117,7 +117,7 @@ function calc(){
   var l=[],t=0;
   for(var i=0;i<MENU.length;i++){if(q[i]){l.push([MENU[i][0],q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
   var fee=0;
-  if(modeVal()==="Livraison"&&t>0&&!(t>=FREE_FROM&&$("ville").value==="Casablanca")){fee=FEE;}
+  if(modeVal()==="Livraison"&&t>0&&!(t>=FREE_FROM&&$("ville").value.trim().toLowerCase()==="casablanca")){fee=FEE;}
   return {lines:l,sub:t,fee:fee,deliv:(modeVal()==="Livraison"&&t>0),total:t+fee};
 }
 function drawItems(){
@@ -132,6 +132,7 @@ function missing(){
   if(!calc().total)m.push("au moins un cookie");
   if(!$("nom").value.trim())m.push("ton nom");
   if(!$("tel").value.trim())m.push("ton numéro WhatsApp");
+  if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("ta ville de livraison");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
