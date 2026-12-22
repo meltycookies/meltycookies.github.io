@@ -123,7 +123,7 @@ function calc(){
   var l=[],t=0;
   for(var i=0;i<MENU.length;i++){if(q[i]){l.push([MENU[i][0],q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
   var fee=0;
-  if(modeVal()==="Livraison"&&t>0&&!(t>=FREE_FROM&&$("ville").value.trim().toLowerCase()==="casablanca")){fee=FEE;}
+  if(modeVal()==="Livraison"&&t>0&&$("ville").value.trim().toLowerCase()==="casablanca"&&t<FREE_FROM){fee=FEE;}
   return {lines:l,sub:t,fee:fee,deliv:(modeVal()==="Livraison"&&t>0),total:t+fee};
 }
 function drawItems(){
@@ -150,6 +150,7 @@ function missing(){
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
+function cityLow(){return $("ville").value.trim().toLowerCase();}
 function outside(){var c=$("ville").value.trim().toLowerCase();return modeVal()==="Livraison"&&c!==""&&c!=="casablanca";}
 function vnote(){var o=outside(),a=$("vnote"),b=$("vdone");if(a)a.style.display=o?"block":"none";if(b)b.style.display=o?"block":"none";}
 function refresh(){
@@ -160,7 +161,7 @@ function refresh(){
   else{
     var h="";
     for(var i=0;i<c.lines.length;i++){h+='<div class="row"><span>'+c.lines[i][1]+' × '+c.lines[i][0]+'</span><span>'+c.lines[i][2]+' DH</span></div>';}
-    if(c.deliv){h+='<div class="row"><span>Livraison</span><span>'+(c.fee?c.fee+' DH':'Offerte 🎉')+'</span></div>';}
+    if(c.deliv){h+='<div class="row"><span>Livraison</span><span>'+(c.fee?c.fee+' DH':(cityLow()==="casablanca"?'Offerte 🎉':(cityLow()===""?'selon la ville':'À confirmer par WhatsApp')))+'</span></div>';}
     h+='<div class="row"><b>Total à payer</b><b>'+c.total+' DH</b></div>';
     r.innerHTML=h;
   }
@@ -171,7 +172,7 @@ function refresh(){
 function orderText(){
   var c=calc(),t=["Commande Melty Cookies"];
   for(var i=0;i<c.lines.length;i++)t.push("- "+c.lines[i][1]+" × "+c.lines[i][0]+" = "+c.lines[i][2]+" DH");
-  if(c.deliv)t.push("Livraison : "+(c.fee?c.fee+" DH":"offerte"));
+  if(c.deliv)t.push("Livraison : "+(c.fee?c.fee+" DH":(cityLow()==="casablanca"?"offerte":"à confirmer par WhatsApp")));
   t.push("TOTAL : "+c.total+" DH","Règlement : à l'avance","");
   t.push("Nom : "+$("nom").value.trim(),"WhatsApp : "+$("tel").value.trim());
   t.push(modeVal()+(modeVal()==="Livraison"?" "+$("ville").value:"")+($("adr").value.trim()?" : "+$("adr").value.trim():""));
