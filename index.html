@@ -150,7 +150,7 @@ function missing(){
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
-function cityLow(){var c=$("ville").value.trim().toLowerCase();return c==="casa"?"casablanca":c;}
+function cityLow(){var c=$("ville").value.trim().toLowerCase();try{c=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}var k=c.replace(/[\s\-_.'’]+/g,"");return ["casa","casablanca","darelbeida","darelbaida","daralbeida","daralbaida","الدارالبيضاء"].indexOf(k)>=0?"casablanca":c;}
 function outside(){var c=cityLow();return modeVal()==="Livraison"&&c!==""&&c!=="casablanca";}
 function vnote(){var o=outside(),a=$("vnote"),b=$("vdone");if(a)a.style.display=o?"block":"none";if(b)b.style.display=o?"block":"none";}
 function refresh(){
