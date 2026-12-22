@@ -75,6 +75,8 @@ textarea{min-height:70px}
 <input id="adr" type="text" autocomplete="street-address">
 <label for="date">Date et heure souhaitées (24h minimum après votre commande)</label>
 <input id="date" type="datetime-local">
+<div id="dnote" style="font-size:13px;color:var(--butter);margin-top:6px"></div>
+<div style="font-size:13px;opacity:.8;margin-top:4px">Livraisons de 9h à 21h. En dehors de ces horaires, la livraison est reportée au lendemain.</div>
 <label for="rem">Remarques (allergies, message…)</label>
 <textarea id="rem"></textarea>
 
@@ -130,15 +132,18 @@ function drawItems(){
   $("items").innerHTML=h;
 }
 function minDate(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(Date.now()+864e5+6e4)).forEach(function(x){p[x.type]=x.value;});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute;}
+function p2(n){return (n<10?"0":"")+n;}
+function slot(s){if(!s||s.length<16)return s;var mi=(+s.slice(11,13))*60+(+s.slice(14,16));if(mi>=540&&mi<=1260)return s;var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+1));return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())+"T09:00";}
+function dnote(){var e=$("date"),n=$("dnote");if(!n)return;var s=slot(e.value);n.textContent=(e.value&&s!==e.value)?"Hors horaires de livraison : livraison reportée au lendemain à 9h.":"";}
 var userDate=false;
-(function(){var el=document.getElementById("date");el.min=minDate();el.value=el.min;el.addEventListener("input",function(){userDate=true;});})();
+(function(){var el=document.getElementById("date");el.min=minDate();el.value=slot(el.min);el.addEventListener("input",function(){userDate=true;});el.addEventListener("change",function(){var s=slot(el.value);if(s!==el.value){el.value=s;var n=document.getElementById("dnote");if(n)n.textContent="Hors horaires de livraison (9h à 21h) : livraison reportée au lendemain à 9h.";}else{var n2=document.getElementById("dnote");if(n2)n2.textContent="";}refresh();});})();
 function missing(){
   var m=[];
   if(!calc().total)m.push("au moins un cookie");
   if(!$("nom").value.trim())m.push("votre nom");
   if(!$("tel").value.trim())m.push("votre numéro WhatsApp");
   if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("votre ville de livraison");
-  var dEl=$("date"),dMin=minDate();dEl.min=dMin;if(!userDate)dEl.value=dMin;
+  var dEl=$("date"),dMin=minDate();dEl.min=dMin;if(!userDate)dEl.value=slot(dMin);
   if(!dEl.value||dEl.value<dMin)m.push("une date et une heure de livraison (24h minimum après votre commande)");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
@@ -165,7 +170,7 @@ function orderText(){
   t.push("TOTAL : "+c.total+" DH","Règlement : à l'avance","");
   t.push("Nom : "+$("nom").value.trim(),"WhatsApp : "+$("tel").value.trim());
   t.push(modeVal()+(modeVal()==="Livraison"?" "+$("ville").value:"")+($("adr").value.trim()?" : "+$("adr").value.trim():""));
-  t.push("Date : "+$("date").value.replace("T"," à "));
+  t.push("Date : "+slot($("date").value).replace("T"," à "));
   if($("rem").value.trim())t.push("Remarques : "+$("rem").value.trim());
   return t.join("\n");
 }
@@ -180,7 +185,7 @@ document.addEventListener("input",function(){$("done").style.display="none";refr
 $("send").addEventListener("click",function(){
   if(busy||missing().length)return;
   busy=true;$("send").disabled=true;$("msg").textContent="Enregistrement de ta commande…";
-  var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:$("date").value,mode:modeVal(),ville:$("ville").value,rem:$("rem").value,pay:$("pay").checked};
+  var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:slot($("date").value),mode:modeVal(),ville:$("ville").value,rem:$("rem").value,pay:$("pay").checked};
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText());
   var payUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Bonjour, je souhaite régler ma commande par virement.\nNom : "+$("nom").value.trim()+"\nTotal à payer : "+calc().total+" DH\nMerci de m'envoyer les détails du paiement.");
   submitApi(payload,function(d){
