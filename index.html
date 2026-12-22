@@ -73,7 +73,7 @@ textarea{min-height:70px}
 <input id="ville" type="text" placeholder="Ex : Casablanca" autocomplete="address-level2">
 <label for="adr">Adresse (si livraison)</label>
 <input id="adr" type="text" autocomplete="street-address">
-<label for="date">Date et heure souhaitées (24h minimum après votre commande)</label>
+<label for="date">Date et heure souhaitées (24h minimum après votre commande, pour Casablanca)</label>
 <input id="date" type="datetime-local">
 <div id="dnote" style="font-size:13px;color:var(--butter);margin-top:6px"></div>
 <div style="font-size:13px;margin-top:4px"><b><u>* Livraisons de 10h à 21h sur Casablanca. En dehors de ces horaires, la livraison est reportée au lendemain.</u></b></div>
@@ -144,7 +144,7 @@ function missing(){
   if(!$("tel").value.trim())m.push("votre numéro WhatsApp");
   if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("votre ville de livraison");
   var dEl=$("date"),dMin=minDate();dEl.min=dMin;if(!userDate)dEl.value=slot(dMin);
-  if(!dEl.value||dEl.value<dMin)m.push("une date et une heure de livraison (24h minimum après votre commande)");
+  if(!dEl.value||dEl.value<dMin)m.push("une date et une heure de livraison (24h minimum après votre commande, pour Casablanca)");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
