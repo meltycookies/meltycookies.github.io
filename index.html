@@ -94,6 +94,7 @@ textarea{min-height:70px}
   <div>Commande enregistrée ✅</div>
   <div style="font-size:15px;opacity:.85;margin:6px 0 12px">Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</div>
   <a class="btn main" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <a class="btn" id="pay2" target="_blank" rel="noopener" style="margin-top:10px;border:1px solid var(--butter);color:var(--butter);background:transparent">Payer par virement</a>
 </div>
 </main>
 <div class="bar"><span>Total à payer</span><b id="total">0 DH</b></div>
@@ -180,9 +181,11 @@ $("send").addEventListener("click",function(){
   busy=true;$("send").disabled=true;$("msg").textContent="Enregistrement de ta commande…";
   var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:$("date").value,mode:modeVal(),ville:$("ville").value,rem:$("rem").value,pay:$("pay").checked};
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText());
+  var payUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Bonjour, je souhaite régler ma commande par virement.\nNom : "+$("nom").value.trim()+"\nTotal à payer : "+calc().total+" DH\nMerci de m'envoyer les détails du paiement.");
   submitApi(payload,function(){
       busy=false;
       $("wa").href=url;
+      $("pay2").href=payUrl;
       $("done").style.display="block";
       $("msg").textContent="";
       try{window.open(url,"_blank");}catch(e){}
@@ -191,7 +194,7 @@ $("send").addEventListener("click",function(){
     },function(){
       busy=false;
       refresh();
-      $("msg").textContent="Oups, l'enregistrement a échoué. Réessaie, ou écris-nous directement sur WhatsApp.";
+      $("msg").textContent="Oups, l'enregistrement a échoué. Réessayez, ou écrivez-nous directement sur WhatsApp.";
     });
 });
 drawItems();refresh();
