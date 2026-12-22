@@ -147,7 +147,7 @@ function refresh(){
     var h="";
     for(var i=0;i<c.lines.length;i++){h+='<div class="row"><span>'+c.lines[i][1]+' × '+c.lines[i][0]+'</span><span>'+c.lines[i][2]+' DH</span></div>';}
     if(c.deliv){h+='<div class="row"><span>Livraison</span><span>'+(c.fee?c.fee+' DH':'Offerte 🎉')+'</span></div>';}
-    h+='<div class="row"><b>Total</b><b>'+c.total+' DH</b></div>';
+    h+='<div class="row"><b>Total à payer</b><b>'+c.total+' DH</b></div>';
     r.innerHTML=h;
   }
   var m=missing();
