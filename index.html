@@ -199,7 +199,7 @@ $("send").addEventListener("click",function(){
       $("msg").textContent="Oups, l'enregistrement a échoué. Réessayez, ou écrivez-nous directement sur WhatsApp.";
     });
 });
-$("ribcopy").addEventListener("click",function(){var s=$("ribval").textContent;if(navigator.clipboard){navigator.clipboard.writeText(s).then(function(){$("ribcopy").textContent="RIB copié ✅";});}});
+$("ribcopy").addEventListener("click",function(){var s=$("ribval").textContent,b=$("ribcopy");function okc(){b.textContent="RIB copié ✅";}function fb(){var ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,s.length);var ok=false;try{ok=document.execCommand("copy");}catch(x){}document.body.removeChild(ta);if(ok){okc();}else{var r=document.createRange();r.selectNodeContents($("ribval"));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Texte sélectionné : appuyez longuement pour copier";}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(okc,fb);}else{fb();}});
 drawItems();refresh();
 </script>
 </body>
