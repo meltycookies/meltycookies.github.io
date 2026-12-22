@@ -76,7 +76,7 @@ textarea{min-height:70px}
 <label for="date">Date et heure souhaitées (24h minimum après votre commande)</label>
 <input id="date" type="datetime-local">
 <div id="dnote" style="font-size:13px;color:var(--butter);margin-top:6px"></div>
-<div style="font-size:13px;margin-top:4px"><b><u>* Livraisons de 9h à 21h sur Casablanca. En dehors de ces horaires, la livraison est reportée au lendemain.</u></b></div>
+<div style="font-size:13px;margin-top:4px"><b><u>* Livraisons de 10h à 21h sur Casablanca. En dehors de ces horaires, la livraison est reportée au lendemain.</u></b></div>
 <label for="rem">Remarques (allergies, message…)</label>
 <textarea id="rem"></textarea>
 
@@ -133,10 +133,10 @@ function drawItems(){
 }
 function minDate(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(Date.now()+864e5+6e4)).forEach(function(x){p[x.type]=x.value;});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute;}
 function p2(n){return (n<10?"0":"")+n;}
-function slot(s){if(!s||s.length<16)return s;var mi=(+s.slice(11,13))*60+(+s.slice(14,16));if(mi>=540&&mi<=1260)return s;var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+1));return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())+"T09:00";}
-function dnote(){var e=$("date"),n=$("dnote");if(!n)return;var s=slot(e.value);n.textContent=(e.value&&s!==e.value)?"Hors horaires de livraison : livraison reportée au lendemain à 9h.":"";}
+function slot(s){if(!s||s.length<16)return s;var mi=(+s.slice(11,13))*60+(+s.slice(14,16));if(mi>=600&&mi<=1260)return s;var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+1));return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())+"T10:00";}
+function dnote(){var e=$("date"),n=$("dnote");if(!n)return;var s=slot(e.value);n.textContent=(e.value&&s!==e.value)?"Hors horaires de livraison : livraison reportée au lendemain à 10h.":"";}
 var userDate=false;
-(function(){var el=document.getElementById("date");el.min=minDate();el.value=slot(el.min);el.addEventListener("input",function(){userDate=true;});el.addEventListener("change",function(){var s=slot(el.value);if(s!==el.value){el.value=s;var n=document.getElementById("dnote");if(n)n.textContent="Hors horaires de livraison (9h à 21h) : livraison reportée au lendemain à 9h.";}else{var n2=document.getElementById("dnote");if(n2)n2.textContent="";}refresh();});})();
+(function(){var el=document.getElementById("date");el.min=minDate();el.value=slot(el.min);el.addEventListener("input",function(){userDate=true;});el.addEventListener("change",function(){var s=slot(el.value);if(s!==el.value){el.value=s;var n=document.getElementById("dnote");if(n)n.textContent="Hors horaires de livraison (10h à 21h) : livraison reportée au lendemain à 10h.";}else{var n2=document.getElementById("dnote");if(n2)n2.textContent="";}refresh();});})();
 function missing(){
   var m=[];
   if(!calc().total)m.push("au moins un cookie");
