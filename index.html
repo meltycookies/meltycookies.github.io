@@ -123,7 +123,7 @@ function calc(){
   var l=[],t=0;
   for(var i=0;i<MENU.length;i++){if(q[i]){l.push([MENU[i][0],q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
   var fee=0;
-  if(modeVal()==="Livraison"&&t>0&&$("ville").value.trim().toLowerCase()==="casablanca"&&t<FREE_FROM){fee=FEE;}
+  if(modeVal()==="Livraison"&&t>0&&cityLow()==="casablanca"&&t<FREE_FROM){fee=FEE;}
   return {lines:l,sub:t,fee:fee,deliv:(modeVal()==="Livraison"&&t>0),total:t+fee};
 }
 function drawItems(){
@@ -150,8 +150,8 @@ function missing(){
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
-function cityLow(){return $("ville").value.trim().toLowerCase();}
-function outside(){var c=$("ville").value.trim().toLowerCase();return modeVal()==="Livraison"&&c!==""&&c!=="casablanca";}
+function cityLow(){var c=$("ville").value.trim().toLowerCase();return c==="casa"?"casablanca":c;}
+function outside(){var c=cityLow();return modeVal()==="Livraison"&&c!==""&&c!=="casablanca";}
 function vnote(){var o=outside(),a=$("vnote"),b=$("vdone");if(a)a.style.display=o?"block":"none";if(b)b.style.display=o?"block":"none";}
 function refresh(){
   vnote();
