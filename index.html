@@ -55,10 +55,10 @@ textarea{min-height:70px}
   <p>Commande 24h à l'avance</p>
 </header>
 <main>
-<h2>1 · Tes cookies</h2>
+<h2>1 · Vos cookies</h2>
 <div id="items"></div>
 
-<h2>2 · Tes infos</h2>
+<h2>2 · Vos informations</h2>
 <label for="nom">Nom et prénom <b class="req">*</b></label>
 <input id="nom" type="text" autocomplete="name">
 <label for="tel">Numéro WhatsApp <b class="req">*</b></label>
@@ -80,11 +80,11 @@ textarea{min-height:70px}
 
 <h2>3 · Règlement à l'avance</h2>
 <div class="paybox">
-  Le règlement se fait <b>à l'avance</b> : ta commande est confirmée dès réception du paiement. On t'envoie les détails de paiement sur WhatsApp après ta commande.
+  Le règlement se fait <b>à l'avance</b> : votre commande est confirmée dès réception du paiement. Nous vous envoyons les détails de paiement sur WhatsApp après votre commande.
   <label for="pay"><input id="pay" type="checkbox"><span>Je suis d'accord pour régler ma commande à l'avance <b class="req">*</b></span></label>
 </div>
 
-<h2>4 · Ta commande</h2>
+<h2>4 · Votre commande</h2>
 <div class="recap" id="recap"></div>
 <div class="actions">
   <button class="btn main" id="send" disabled>Valider ma commande</button>
@@ -92,7 +92,7 @@ textarea{min-height:70px}
 <div class="msg" id="msg"></div>
 <div id="done">
   <div>Commande enregistrée ✅</div>
-  <div style="font-size:15px;opacity:.85;margin:6px 0 12px">Dernière étape : envoie-la sur WhatsApp pour qu'on la confirme.</div>
+  <div style="font-size:15px;opacity:.85;margin:6px 0 12px">Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</div>
   <a class="btn main" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
 </div>
 </main>
@@ -132,9 +132,9 @@ function minDate(){var p=new Date().toLocaleDateString("en-CA",{timeZone:"Africa
 function missing(){
   var m=[];
   if(!calc().total)m.push("au moins un cookie");
-  if(!$("nom").value.trim())m.push("ton nom");
-  if(!$("tel").value.trim())m.push("ton numéro WhatsApp");
-  if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("ta ville de livraison");
+  if(!$("nom").value.trim())m.push("votre nom");
+  if(!$("tel").value.trim())m.push("votre numéro WhatsApp");
+  if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("votre ville de livraison");
   if(!$("date").value||$("date").value<minDate())m.push("une date de livraison (demain au plus tôt, 24h à l'avance)");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
@@ -142,7 +142,7 @@ function missing(){
 function refresh(){
   var c=calc(),r=$("recap");
   $("total").textContent=c.total+" DH";
-  if(!c.lines.length){r.innerHTML='<div class="empty">Ajoute des cookies avec les boutons +</div>';}
+  if(!c.lines.length){r.innerHTML='<div class="empty">Ajoutez des cookies avec les boutons +</div>';}
   else{
     var h="";
     for(var i=0;i<c.lines.length;i++){h+='<div class="row"><span>'+c.lines[i][1]+' × '+c.lines[i][0]+'</span><span>'+c.lines[i][2]+' DH</span></div>';}
