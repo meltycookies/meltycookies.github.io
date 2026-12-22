@@ -94,6 +94,7 @@ textarea{min-height:70px}
   <div>Commande enregistrée ✅</div>
   <div style="font-size:15px;opacity:.85;margin:6px 0 12px">Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</div>
   <a class="btn main" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <div id="ribbox" style="display:none;margin-top:12px;text-align:left;border:1px dashed var(--butter);border-radius:12px;padding:12px"><div style="font-size:15px;opacity:.85">Paiement par virement. Montant à virer : <b id="ribamt"></b></div><div id="ribval" style="font-size:18px;font-weight:bold;word-break:break-all;white-space:pre-line;margin:8px 0"></div><button type="button" class="btn" id="ribcopy" style="border:1px solid var(--butter);color:var(--butter);background:transparent;padding:10px">Copier le RIB</button></div>
   <a class="btn" id="pay2" target="_blank" rel="noopener" style="margin-top:10px;border:1px solid var(--butter);color:var(--butter);background:transparent">Payer par virement</a>
 </div>
 </main>
@@ -182,8 +183,9 @@ $("send").addEventListener("click",function(){
   var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:$("date").value,mode:modeVal(),ville:$("ville").value,rem:$("rem").value,pay:$("pay").checked};
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText());
   var payUrl="https://wa.me/"+WA+"?text="+encodeURIComponent("Bonjour, je souhaite régler ma commande par virement.\nNom : "+$("nom").value.trim()+"\nTotal à payer : "+calc().total+" DH\nMerci de m'envoyer les détails du paiement.");
-  submitApi(payload,function(){
+  submitApi(payload,function(d){
       busy=false;
+      if(d&&d.rib){$("ribval").textContent=d.rib;$("ribamt").textContent=calc().total+" DH";$("ribbox").style.display="block";$("pay2").style.display="none";}
       $("wa").href=url;
       $("pay2").href=payUrl;
       $("done").style.display="block";
@@ -197,6 +199,7 @@ $("send").addEventListener("click",function(){
       $("msg").textContent="Oups, l'enregistrement a échoué. Réessayez, ou écrivez-nous directement sur WhatsApp.";
     });
 });
+$("ribcopy").addEventListener("click",function(){var s=$("ribval").textContent;if(navigator.clipboard){navigator.clipboard.writeText(s).then(function(){$("ribcopy").textContent="RIB copié ✅";});}});
 drawItems();refresh();
 </script>
 </body>
