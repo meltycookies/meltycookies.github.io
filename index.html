@@ -25,7 +25,7 @@ h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10
 .qty button:active{background:var(--butter);color:#4a2a1c}
 .qty output{min-width:22px;text-align:center;font-size:20px;font-weight:bold}
 label{display:block;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=tel],input[type=date],textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--brown);font:inherit;font-size:16px}
+input[type=text],input[type=tel],input[type=date],input[type=datetime-local],textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--brown);font:inherit;font-size:16px}
 textarea{min-height:70px}
 .mode{display:flex;gap:10px}
 .mode label{flex:1;margin:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
@@ -73,8 +73,8 @@ textarea{min-height:70px}
 <input id="ville" type="text" placeholder="Ex : Casablanca" autocomplete="address-level2">
 <label for="adr">Adresse (si livraison)</label>
 <input id="adr" type="text" autocomplete="street-address">
-<label for="date">Date souhaitée (24h à l'avance)</label>
-<input id="date" type="date">
+<label for="date">Date et heure souhaitées (24h minimum après votre commande)</label>
+<input id="date" type="datetime-local">
 <label for="rem">Remarques (allergies, message…)</label>
 <textarea id="rem"></textarea>
 
@@ -127,15 +127,17 @@ function drawItems(){
   }
   $("items").innerHTML=h;
 }
-function minDate(){var p=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Casablanca"}).split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1)).toISOString().slice(0,10);}
-(function(){var el=document.getElementById("date");el.min=minDate();if(!el.value)el.value=el.min;})();
+function minDate(){var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(Date.now()+864e5+6e4)).forEach(function(x){p[x.type]=x.value;});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute;}
+var userDate=false;
+(function(){var el=document.getElementById("date");el.min=minDate();el.value=el.min;el.addEventListener("input",function(){userDate=true;});})();
 function missing(){
   var m=[];
   if(!calc().total)m.push("au moins un cookie");
   if(!$("nom").value.trim())m.push("votre nom");
   if(!$("tel").value.trim())m.push("votre numéro WhatsApp");
   if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("votre ville de livraison");
-  if(!$("date").value||$("date").value<minDate())m.push("une date de livraison (demain au plus tôt, 24h à l'avance)");
+  var dEl=$("date"),dMin=minDate();dEl.min=dMin;if(!userDate)dEl.value=dMin;
+  if(!dEl.value||dEl.value<dMin)m.push("une date et une heure de livraison (24h minimum après votre commande)");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
@@ -161,7 +163,7 @@ function orderText(){
   t.push("TOTAL : "+c.total+" DH","Règlement : à l'avance","");
   t.push("Nom : "+$("nom").value.trim(),"WhatsApp : "+$("tel").value.trim());
   t.push(modeVal()+(modeVal()==="Livraison"?" "+$("ville").value:"")+($("adr").value.trim()?" : "+$("adr").value.trim():""));
-  t.push("Date : "+$("date").value);
+  t.push("Date : "+$("date").value.replace("T"," à "));
   if($("rem").value.trim())t.push("Remarques : "+$("rem").value.trim());
   return t.join("\n");
 }
