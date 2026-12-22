@@ -127,12 +127,15 @@ function drawItems(){
   }
   $("items").innerHTML=h;
 }
+function minDate(){var p=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Casablanca"}).split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1)).toISOString().slice(0,10);}
+(function(){var el=document.getElementById("date");el.min=minDate();if(!el.value)el.value=el.min;})();
 function missing(){
   var m=[];
   if(!calc().total)m.push("au moins un cookie");
   if(!$("nom").value.trim())m.push("ton nom");
   if(!$("tel").value.trim())m.push("ton numéro WhatsApp");
   if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("ta ville de livraison");
+  if(!$("date").value||$("date").value<minDate())m.push("une date de livraison (demain au plus tôt, 24h à l'avance)");
   if(!$("pay").checked)m.push("l'accord pour le règlement à l'avance");
   return m;
 }
