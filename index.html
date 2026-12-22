@@ -66,7 +66,9 @@ textarea{min-height:70px}
   <label><input type="radio" name="mode" value="Retrait" checked> Retrait</label>
   <label><input type="radio" name="mode" value="Livraison"> Livraison</label>
 </div>
-<div class="pr" style="font-size:14px;margin-top:8px;opacity:.85">Livraison : <b>30 DH</b>, <b>offerte dès 300 DH</b> de commande sur Casablanca.</div>
+<div class="pr" style="font-size:14px;margin-top:8px;opacity:.85">Livraison : <b>30 DH</b>, <b>offerte dès 300 DH</b> de commande sur Casablanca. Autres villes : 30 DH.</div>
+<label for="ville">Ville de livraison</label>
+<select id="ville" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--brown);font:inherit;font-size:16px"><option value="Casablanca">Casablanca</option><option value="Autre ville">Autre ville</option></select>
 <label for="adr">Adresse / ville (si livraison)</label>
 <input id="adr" type="text" autocomplete="street-address">
 <label for="date">Date souhaitée (24h à l'avance)</label>
@@ -112,7 +114,7 @@ function calc(){
   var l=[],t=0;
   for(var i=0;i<MENU.length;i++){if(q[i]){l.push([MENU[i][0],q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
   var fee=0;
-  if(modeVal()==="Livraison"&&t>0&&t<FREE_FROM){fee=FEE;}
+  if(modeVal()==="Livraison"&&t>0&&!(t>=FREE_FROM&&$("ville").value==="Casablanca")){fee=FEE;}
   return {lines:l,sub:t,fee:fee,deliv:(modeVal()==="Livraison"&&t>0),total:t+fee};
 }
 function drawItems(){
@@ -151,7 +153,7 @@ function orderText(){
   if(c.deliv)t.push("Livraison : "+(c.fee?c.fee+" DH":"offerte"));
   t.push("TOTAL : "+c.total+" DH","Règlement : à l'avance","");
   t.push("Nom : "+$("nom").value.trim(),"WhatsApp : "+$("tel").value.trim());
-  t.push(modeVal()+($("adr").value.trim()?" : "+$("adr").value.trim():""));
+  t.push(modeVal()+(modeVal()==="Livraison"?" "+$("ville").value:"")+($("adr").value.trim()?" : "+$("adr").value.trim():""));
   t.push("Date : "+$("date").value);
   if($("rem").value.trim())t.push("Remarques : "+$("rem").value.trim());
   return t.join("\n");
@@ -167,7 +169,7 @@ document.addEventListener("input",function(){$("done").style.display="none";refr
 $("send").addEventListener("click",function(){
   if(busy||missing().length)return;
   busy=true;$("send").disabled=true;$("msg").textContent="Enregistrement de ta commande…";
-  var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:$("date").value,mode:modeVal(),rem:$("rem").value,pay:$("pay").checked};
+  var payload={q:q,nom:$("nom").value,tel:$("tel").value,adr:$("adr").value,date:$("date").value,mode:modeVal(),ville:$("ville").value,rem:$("rem").value,pay:$("pay").checked};
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText());
   submitApi(payload,function(){
       busy=false;
