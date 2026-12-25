@@ -60,32 +60,32 @@ textarea{min-height:70px}
 <div id="items"></div>
 
 <h2>2 · Vos informations</h2>
-<label for="nom">Nom Et Prénom <b class="req">*</b></label>
+<label for="nom">Nom et Prénom <b class="req">*</b></label>
 <input id="nom" type="text" autocomplete="name">
 <label for="tel">Numéro WhatsApp <b class="req">*</b></label>
 <input id="tel" type="tel" autocomplete="tel">
-<label>Retrait Ou Livraison ?</label>
+<label>Retrait ou Livraison ?</label>
 <div class="mode">
   <label><input type="radio" name="mode" value="Retrait" checked> Retrait</label>
   <label><input type="radio" name="mode" value="Livraison"> Livraison</label>
 </div>
 <div class="pr" style="font-size:14px;margin-top:8px;opacity:.85">Livraison : <b>30 DH</b>,<br><b>offerte dès 300 DH</b> de commande sur Casablanca.</div>
-<label for="ville">Ville De Livraison</label>
+<label for="ville">Ville de Livraison</label>
 <input id="ville" type="text" placeholder="Ex : Casablanca" autocomplete="address-level2">
 <div id="vnote" style="display:none;font-size:14px;font-weight:bold;color:var(--butter);margin-top:6px">Hors Casablanca : le prix et le délai de livraison varient selon la ville et vous seront confirmés par WhatsApp après validation de votre commande et réception du règlement.</div>
 <label for="adr">Adresse (si livraison)</label>
 <input id="adr" type="text" autocomplete="street-address">
-<label for="date">Date Et Heure Souhaitées (24h Minimum Après Votre Commande, Pour Casablanca)</label>
+<label for="date">Date et Heure Souhaitées (24h Minimum Après Votre Commande, pour Casablanca)</label>
 <input id="date" type="datetime-local">
 <div id="dnote" style="font-size:13px;color:var(--butter);margin-top:6px"></div>
-<div style="font-size:13px;margin-top:4px;color:#ff3b30"><b>* Livraisons De 10h À 21h Sur Casablanca. En Dehors De Ces Horaires, La Livraison Est Reportée Au Lendemain.</b></div>
+<div style="font-size:13px;margin-top:4px;color:#ff3b30"><b>* Livraisons de 10h à 21h sur Casablanca. En Dehors de ces Horaires, la Livraison est Reportée au Lendemain.</b></div>
 <label for="rem">Remarques (Allergies, Message…)</label>
 <textarea id="rem"></textarea>
 
 <h2>3 · Règlement à l'avance</h2>
 <div class="paybox">
-  Le Règlement Se Fait <b>À L'avance</b> : Votre Commande Est Confirmée Dès Réception Du Paiement.
-  <label for="pay"><input id="pay" type="checkbox"><span>Je Suis D'accord Pour Régler Ma Commande À L'avance <b class="req">*</b></span></label>
+  Le Règlement se Fait <b>à l'avance</b> : Votre Commande est Confirmée Dès Réception du Paiement.
+  <label for="pay"><input id="pay" type="checkbox"><span>Je Suis d'accord pour Régler ma Commande à l'avance <b class="req">*</b></span></label>
 </div>
 
 <h2>4 · Votre commande</h2>
@@ -103,7 +103,7 @@ textarea{min-height:70px}
   <a class="btn" id="pay2" target="_blank" rel="noopener" style="margin-top:10px;border:1px solid var(--butter);color:var(--butter);background:transparent">Payer par virement</a>
 </div>
 </main>
-<div class="bar"><span>Total À Payer</span><b id="total">0 DH</b></div>
+<div class="bar"><span>Total à Payer</span><b id="total">0 DH</b></div>
 
 <script>
 var MENU=[["Chocolate Chip",30],["White Chocolate",30],["M&M",35],["Red Velvet",35],["Triple Chocolate",35],["Nutella",40],["Oreo",40],["Pistachio",40],["S'mores",40],["Mini Cookies",50],["Fries Chocolate Chip + Nutella Dip",50],["Mini Fries Red Velvet + White Chocolate Dip",50],["Fries Triple Chocolate + Nutella Dip",50],["PopCorn Chocolate",60]];
@@ -156,13 +156,13 @@ var userDate=false;
 (function(){var el=document.getElementById("date");el.min=minDate();el.value=slot(el.min);el.addEventListener("input",function(){userDate=true;});el.addEventListener("change",function(){var s=slot(el.value);if(s!==el.value){el.value=s;var n=document.getElementById("dnote");if(n)n.textContent="Hors horaires de livraison (10h à 21h) : livraison reportée au lendemain à 10h.";}else{var n2=document.getElementById("dnote");if(n2)n2.textContent="";}refresh();});})();
 function missing(){
   var m=[];
-  if(!calc().total)m.push("Au Moins Un Produit");
+  if(!calc().total)m.push("Au Moins un Produit");
   if(!$("nom").value.trim())m.push("Votre Nom");
   if(!$("tel").value.trim())m.push("Votre Numéro WhatsApp");
-  if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("Votre Ville De Livraison");
+  if(modeVal()==="Livraison"&&!$("ville").value.trim())m.push("Votre Ville de Livraison");
   var dEl=$("date"),dMin=minDate();dEl.min=dMin;if(!userDate)dEl.value=slot(dMin);
-  if(!dEl.value||dEl.value<dMin)m.push("Une Date Et Une Heure De Livraison (24h Minimum Après Votre Commande, Pour Casablanca)");
-  if(!$("pay").checked)m.push("L'accord Pour Le Règlement À L'avance");
+  if(!dEl.value||dEl.value<dMin)m.push("Une Date et une Heure de Livraison (24h Minimum Après Votre Commande, pour Casablanca)");
+  if(!$("pay").checked)m.push("L'accord pour le Règlement à l'avance");
   return m;
 }
 function cityLow(){var c=$("ville").value.trim().toLowerCase();try{c=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}var k=c.replace(/[\s\-_.'’]+/g,"");return ["casa","casablanca","darelbeida","darelbaida","daralbeida","daralbaida","الدارالبيضاء"].indexOf(k)>=0?"casablanca":c;}
@@ -172,12 +172,12 @@ function refresh(){
   vnote();
   var c=calc(),r=$("recap");
   $("total").textContent=c.total+" DH";
-  if(!c.lines.length){r.innerHTML='<div class="empty">Ajoutez Des Produits Avec Les Boutons +</div>';}
+  if(!c.lines.length){r.innerHTML='<div class="empty">Ajoutez des Produits Avec les Boutons +</div>';}
   else{
     var h="";
     for(var i=0;i<c.lines.length;i++){h+='<div class="row"><span>'+c.lines[i][1]+' × '+c.lines[i][0]+'</span><span>'+c.lines[i][2]+' DH</span></div>';}
     if(c.deliv){h+='<div class="row"><span>Livraison</span><span>'+(c.fee?c.fee+' DH':(cityLow()==="casablanca"?'Offerte 🎉':(cityLow()===""?'selon la ville':'À confirmer par WhatsApp')))+'</span></div>';}
-    h+='<div class="row"><b>Total À Payer</b><b>'+c.total+' DH</b></div>';
+    h+='<div class="row"><b>Total à Payer</b><b>'+c.total+' DH</b></div>';
     r.innerHTML=h;
   }
   var m=missing();
