@@ -132,7 +132,7 @@ function $(i){return document.getElementById(i);}
 function modeVal(){return document.querySelector('input[name=mode]:checked').value;}
 function calc(){
   var l=[],t=0;
-  for(var i=0;i<MENU.length;i++){var two=i<P50.length;if(q5[i]){l.push([MENU[i][0]+" 50 g",q5[i],q5[i]*P50[i]]);t+=q5[i]*P50[i];}if(q[i]){l.push([MENU[i][0]+(two?" 80 g":""),q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
+  for(var i=0;i<MENU.length;i++){var two=i<P50.length;if(q5[i]){l.push([MENU[i][0]+" Moyen",q5[i],q5[i]*P50[i]]);t+=q5[i]*P50[i];}if(q[i]){l.push([MENU[i][0]+(two?" Grand":""),q[i],q[i]*MENU[i][1]]);t+=q[i]*MENU[i][1];}}
   var fee=0;
   if(modeVal()==="Livraison"&&t>0&&cityLow()==="casablanca"&&t<FREE_FROM){fee=FEE;}
   return {lines:l,sub:t,fee:fee,deliv:(modeVal()==="Livraison"&&t>0),total:t+fee};
@@ -143,7 +143,7 @@ function drawItems(){
   for(var i=0;i<MENU.length;i++){
     if(HIDE[MENU[i][0]])continue;
     var ph='<div class="ph">'+(IMGN[MENU[i][0]]?'<img alt="" src="'+IMGN[MENU[i][0]]+'">':'🍪')+'</div>';
-    if(i<P50.length){h+='<div class="item">'+ph+'<div class="nm">'+MENU[i][0]+'<div class="sz"><span>50 g · '+P50[i]+' DH</span>'+qtyH(i,5,q5[i])+'</div><div class="sz"><span>80 g · '+MENU[i][1]+' DH</span>'+qtyH(i,8,q[i])+'</div></div></div>';}
+    if(i<P50.length){h+='<div class="item">'+ph+'<div class="nm">'+MENU[i][0]+'<div class="sz"><span>Moyen · '+P50[i]+' DH</span>'+qtyH(i,5,q5[i])+'</div><div class="sz"><span>Grand · '+MENU[i][1]+' DH</span>'+qtyH(i,8,q[i])+'</div></div></div>';}
     else{h+='<div class="item">'+ph+'<div class="nm">'+MENU[i][0]+'<div class="pr">'+MENU[i][1]+' DH</div></div>'+qtyH(i,8,q[i])+'</div>';}
   }
   $("items").innerHTML=h;
