@@ -101,6 +101,7 @@ textarea{min-height:70px}
   <a class="btn main" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
   <div id="ribbox" style="display:none;margin-top:12px;text-align:left;border:1px dashed var(--butter);border-radius:12px;padding:12px"><div style="font-size:15px;opacity:.85">Paiement par virement. Montant à virer : <b id="ribamt"></b></div><div style="font-size:15px;margin-top:8px">Titulaire du compte : <b>Senhaji Lamia</b></div><div id="ribval" style="-webkit-user-select:all;user-select:all;padding:8px;background:rgba(255,255,255,.08);border-radius:8px;font-size:18px;font-weight:bold;word-break:break-all;white-space:pre-line;margin:8px 0"></div><button type="button" class="btn" id="ribcopy" style="border:1px solid var(--butter);color:var(--butter);background:transparent;padding:10px">Copier le RIB</button></div>
   <a class="btn" id="pay2" target="_blank" rel="noopener" style="margin-top:10px;border:1px solid var(--butter);color:var(--butter);background:transparent">Payer par virement</a>
+  <div id="proofbox" style="display:none;margin-top:12px;text-align:left;border:1px dashed var(--butter);border-radius:12px;padding:12px"><div style="font-size:15px"><b>Preuve de Paiement</b></div><div style="font-size:14px;opacity:.85;margin-top:4px">Après votre virement, ajoutez la capture d'écran ou la photo du reçu.</div><input id="prooffile" type="file" accept="image/*" style="margin-top:8px;width:100%;font-size:15px"><button type="button" class="btn main" id="proofsend" style="margin-top:8px;width:100%" disabled>Envoyer ma Preuve</button><div id="proofmsg" style="font-size:14px;margin-top:6px;min-height:18px"></div></div>
 </div>
 </main>
 <div class="bar"><span>Total à Payer</span><b id="total">0 DH</b></div>
@@ -108,6 +109,7 @@ textarea{min-height:70px}
 <script>
 var MENU=[["Chocolate Chip",30],["White Chocolate",30],["M&M",35],["Red Velvet",35],["Triple Chocolate",35],["Nutella",40],["Oreo",40],["Pistachio",40],["S'mores",40],["Mini Cookies",50],["Fries Chocolate Chip + Nutella Dip",50],["Mini Fries Red Velvet + White Chocolate Dip",50],["Fries Triple Chocolate + Nutella Dip",50],["PopCorn Chocolate",60]];
 var WA="212666929762";var FREE_FROM=300,FEE=30;
+var PROOF=null;
 var API="https://script.google.com/macros/s/AKfycbwjTW-ltuE7xgkf8r6aqF0oH2BULLMBp7m1HS4-VD0YRlxOpU4Hn9UJMc3r_6---rrz/exec";
 function submitApi(p,ok,fail){
   fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
@@ -213,6 +215,7 @@ $("send").addEventListener("click",function(){
       busy=false;
       if(d&&d.rib){$("ribval").textContent=d.rib;$("ribamt").textContent=calc().total+" DH";$("ribbox").style.display="block";$("pay2").style.display="none";}
       $("wa").href=url;
+      if(d&&d.tok&&d.row){PROOF={row:d.row,tok:d.tok};$("proofbox").style.display="block";}
       $("pay2").href=payUrl;
       $("done").style.display="block";
       $("msg").textContent="";
@@ -226,6 +229,20 @@ $("send").addEventListener("click",function(){
     });
 });
 $("ribcopy").addEventListener("click",function(){var s=$("ribval").textContent,b=$("ribcopy");function okc(){b.textContent="RIB copié ✅";}function fb(){var ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,s.length);var ok=false;try{ok=document.execCommand("copy");}catch(x){}document.body.removeChild(ta);if(ok){okc();}else{var r=document.createRange();r.selectNodeContents($("ribval"));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Texte sélectionné : appuyez longuement pour copier";}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(okc,fb);}else{fb();}});
+$("prooffile").addEventListener("change",function(){$("proofsend").disabled=!(this.files&&this.files[0]&&PROOF);});
+$("proofsend").addEventListener("click",function(){
+  var f=$("prooffile").files[0];if(!f||!PROOF)return;
+  var b=$("proofsend"),m=$("proofmsg");b.disabled=true;m.textContent="Envoi en cours…";
+  var img=new Image(),u=URL.createObjectURL(f);
+  img.onerror=function(){b.disabled=false;m.textContent="Image illisible. Choisissez une photo ou une capture d'écran.";};
+  img.onload=function(){
+    var sc=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    var d=c.toDataURL("image/jpeg",0.82).split(",")[1];
+    submitApi({action:"proof",row:PROOF.row,tok:PROOF.tok,mime:"image/jpeg",data:d},function(){m.textContent="Preuve reçue ✅ Merci ! Nous confirmons votre commande très vite.";$("prooffile").value="";},function(){b.disabled=false;m.textContent="Échec de l'envoi. Réessayez, ou envoyez-la sur WhatsApp.";});
+  };
+  img.src=u;
+});
 drawItems();refresh();
 </script>
 </body>
