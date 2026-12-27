@@ -243,6 +243,10 @@ $("proofsend").addEventListener("click",function(){
   };
   img.src=u;
 });
+(function(){var p=(location.search.match(/[?&]preuve=(\d+)\.([0-9a-f]+)/)||[]);if(!p[1])return;PROOF={row:+p[1],tok:p[2]};
+  var mn=document.querySelector("main");[].slice.call(mn.children).forEach(function(x){if(x.id!=="done")x.style.display="none";});
+  var dn=$("done");[].slice.call(dn.children).forEach(function(x){if(x.id!=="proofbox")x.style.display="none";});
+  dn.style.display="block";$("proofbox").style.display="block";var bar=document.querySelector(".bar");if(bar)bar.style.display="none";})();
 drawItems();refresh();
 </script>
 </body>
