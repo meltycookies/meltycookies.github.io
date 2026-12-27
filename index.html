@@ -230,12 +230,19 @@ $("send").addEventListener("click",function(){
     });
 });
 $("ribcopy").addEventListener("click",function(){var s=$("ribval").textContent,b=$("ribcopy");function okc(){b.textContent="RIB copié ✅";}function fb(){var ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,s.length);var ok=false;try{ok=document.execCommand("copy");}catch(x){}document.body.removeChild(ta);if(ok){okc();}else{var r=document.createRange();r.selectNodeContents($("ribval"));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Texte sélectionné : appuyez longuement pour copier";}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(okc,fb);}else{fb();}});
+var PF=null;
 $("prooffile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f||!PROOF)return;
-  var inp=this,b=$("proofbtn"),m=$("proofmsg");b.style.opacity=".5";b.style.pointerEvents="none";m.textContent="Envoi en cours…";
-  function fail(t){b.style.opacity="";b.style.pointerEvents="";m.textContent=t;inp.value="";}
+  PF=f;var b=$("proofbtn");b.textContent="Confirmer ma commande";b.setAttribute("data-ready","1");$("proofmsg").textContent="Capture ajoutée ✔";
+});
+$("proofbtn").addEventListener("click",function(e){
+  if(this.getAttribute("data-ready")!=="1"||!PF||!PROOF)return;
+  e.preventDefault();
+  if(this.getAttribute("data-busy")==="1")return;
+  var f=PF,inp=$("prooffile"),b=this,m=$("proofmsg");b.setAttribute("data-busy","1");b.style.opacity=".5";m.textContent="Envoi en cours…";
+  function fail(t){b.removeAttribute("data-busy");b.style.opacity="";m.textContent=t;}
   var img=new Image(),u=URL.createObjectURL(f);
-  img.onerror=function(){fail("Image illisible. Choisissez une photo ou une capture d'écran.");};
+  img.onerror=function(){PF=null;b.removeAttribute("data-ready");b.textContent="📎 Ajouter ma Preuve de Paiement";inp.value="";fail("Image illisible. Choisissez une photo ou une capture d'écran.");};
   img.onload=function(){
     var sc=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
