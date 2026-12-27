@@ -204,7 +204,7 @@ $("items").addEventListener("click",function(e){
   $("done").style.display="none";
   drawItems();refresh();
 });
-document.addEventListener("input",function(){$("done").style.display="none";refresh();});
+document.addEventListener("input",function(e){if(e&&e.target&&e.target.id==="prooffile")return;$("done").style.display="none";refresh();});
 $("send").addEventListener("click",function(){
   if(busy||missing().length)return;
   busy=true;$("send").disabled=true;$("msg").textContent="Enregistrement de ta commande…";
@@ -222,7 +222,7 @@ $("send").addEventListener("click",function(){
       $("msg").textContent="";
       if(!(d&&d.rib)){try{window.open(url,"_blank");}catch(e){}}
       $("done").scrollIntoView({behavior:"smooth",block:"center"});
-      refresh();
+      refresh();$("send").disabled=true;
     },function(){
       busy=false;
       refresh();
